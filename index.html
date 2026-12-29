@@ -465,5 +465,59 @@ Promise.race([
   nextCap(); setInterval(() => { if (capAuto) nextCap(); }, 2600);
 });
 </script>
+  <!-- ===== МУЗЫКА: вставить перед </body> ===== -->
+<style>
+  #musicBtn{
+    position:fixed; right:16px; bottom:90px; z-index:99;
+    width:52px; height:52px; border-radius:50%;
+    border:1px solid rgba(255,255,255,.35);
+    background:rgba(30,2,12,.55); color:#fff; font-size:20px;
+    display:flex; align-items:center; justify-content:center;
+    backdrop-filter:blur(8px); -webkit-backdrop-filter:blur(8px);
+    cursor:pointer; box-shadow:0 4px 18px rgba(0,0,0,.45);
+    transition:transform .15s;
+  }
+  #musicBtn:active{ transform:scale(.88); }
+  #musicBtn.on{ animation:pulse 1.4s ease-in-out infinite; }
+  @keyframes pulse{
+    0%,100%{ box-shadow:0 0 0 0 rgba(255,90,130,.55); }
+    50%{ box-shadow:0 0 0 14px rgba(255,90,130,0); }
+  }
+</style>
+
+<button id="musicBtn" aria-label="Музыка">🎵</button>
+<audio id="bgm" loop preload="auto">
+  <source src="song.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+(function(){
+  const btn = document.getElementById('musicBtn');
+  const audio = document.getElementById('bgm');
+  audio.volume = 0.6;
+
+  function play(){
+    audio.play()
+      .then(()=>{ btn.classList.add('on'); btn.textContent = '🎶'; })
+      .catch(()=>{});
+  }
+  function toggle(){
+    if (audio.paused) play();
+    else { audio.pause(); btn.classList.remove('on'); btn.textContent = '🎵'; }
+  }
+
+  btn.addEventListener('click', e => { e.stopPropagation(); toggle(); });
+
+  // Телефон не даст включить звук без касания — старт с первого тапа по экрану
+  const first = () => {
+    play();
+    window.removeEventListener('touchstart', first);
+    window.removeEventListener('click', first);
+  };
+  window.addEventListener('touchstart', first, { passive:true });
+  window.addEventListener('click', first);
+})();
+</script>
+<!-- ============================================ -->
 </body>
 </html>
