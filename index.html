@@ -2,7 +2,7 @@
 <html lang="ru">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <title>Я тебя люблю</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -10,18 +10,40 @@
 <style>
 :root{--bg:#0b0206;--ink:#ffe8ee;--soft:#e7a6b6;--acc:#ff4d6d}
 *{box-sizing:border-box}
-html,body{margin:0;height:100%;overflow:hidden;background:radial-gradient(ellipse at 50% 50%,#3d0718 0%,#1a040c 50%,var(--bg) 100%);color:var(--ink);font:16px/1.5 Manrope,system-ui,sans-serif;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;overflow:hidden;background:radial-gradient(ellipse at 50% 50%,#3d0718 0%,#1a040c 50%,var(--bg) 100%);color:var(--ink);font:16px/1.5 Manrope,system-ui,sans-serif;-webkit-tap-highlight-color:transparent;touch-action:none}
 canvas{position:fixed;inset:0;display:block;touch-action:none;cursor:grab}
 canvas:active{cursor:grabbing}
-#stats{position:fixed;top:max(16px,env(safe-area-inset-top));left:16px;z-index:2;pointer-events:none;display:grid;gap:2px;padding:12px 16px;border-radius:14px;background:rgba(20,3,10,.45);border:1px solid rgba(255,170,190,.16);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+#stats{position:fixed;top:max(16px,env(safe-area-inset-top));left:16px;z-index:2;pointer-events:none;display:grid;gap:2px;padding:12px 16px;border-radius:14px;background:rgba(20,3,10,.45);border:1px solid rgba(255,170,190,.16);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);opacity:0;transition:opacity .8s}
 #stats div{display:flex;align-items:baseline;gap:8px}
 #stats b{font:600 22px/1.15 Manrope,sans-serif;font-variant-numeric:tabular-nums;min-width:4.2ch;text-align:right;color:var(--ink);text-shadow:0 0 14px rgba(255,77,109,.6)}
 #stats span{font-size:13px;color:var(--soft)}
 #cap.close b{font-size:clamp(34px,5vw,52px)}
-#cap{position:fixed;left:0;right:0;bottom:max(26px,env(safe-area-inset-bottom));text-align:center;pointer-events:none;z-index:2;transition:opacity .6s}
-#cap b{display:block;text-shadow:0 0 20px rgba(255,90,130,.8),0 2px 14px #000;font:italic 500 clamp(26px,3.6vw,36px)/1.1 'Cormorant Garamond','Noto Serif',Georgia,serif;text-shadow:0 0 20px rgba(255,90,130,.8)}
+#cap{position:fixed;left:0;right:0;bottom:max(26px,env(safe-area-inset-bottom));text-align:center;pointer-events:none;z-index:2;transition:opacity .6s;opacity:0}
+#cap b{display:block;text-shadow:0 0 20px rgba(255,90,130,.8),0 2px 14px #000;font:italic 500 clamp(26px,3.6vw,36px)/1.1 'Cormorant Garamond','Noto Serif',Georgia,serif}
 #cap span{font-size:13px;color:var(--soft)}
-#intro{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;color:var(--soft);font-size:14px;z-index:3;pointer-events:none;transition:opacity .8s}
+#intro{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;color:var(--soft);font-size:14px;z-index:3;pointer-events:none;transition:opacity .8s;opacity:0}
+
+/* ---------- ГЕЙТ: загрузка музыки ---------- */
+#gate{position:fixed;inset:0;z-index:20;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:26px;padding:28px;text-align:center;background:radial-gradient(ellipse at 50% 45%,#4a0a1c 0%,#210510 55%,#0b0206 100%);transition:opacity .9s ease}
+#gate.hide{opacity:0;pointer-events:none}
+#gate h1{margin:0;font:italic 600 clamp(34px,8vw,64px)/1.1 'Cormorant Garamond',Georgia,serif;color:var(--ink);text-shadow:0 0 26px rgba(255,77,109,.55)}
+#gate p{margin:0;max-width:30ch;color:var(--soft);font-size:15px}
+#gateHeart{position:relative;width:112px;height:112px;border:0;padding:0;background:none;cursor:pointer;display:grid;place-items:center}
+#gateHeart::before{content:"";position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle,rgba(255,77,109,.45),rgba(255,77,109,0) 70%);animation:breathe 1.9s ease-in-out infinite}
+#gateHeart span{font-size:56px;line-height:1;filter:drop-shadow(0 0 18px rgba(255,77,109,.9));animation:breathe 1.9s ease-in-out infinite}
+@keyframes breathe{0%,100%{transform:scale(1)}50%{transform:scale(1.14)}}
+#gateBtn{border:1px solid rgba(255,170,190,.4);background:rgba(255,77,109,.16);color:var(--ink);font:600 16px Manrope,sans-serif;letter-spacing:.02em;padding:14px 30px;border-radius:999px;cursor:pointer;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);transition:transform .15s,opacity .4s}
+#gateBtn:active{transform:scale(.95)}
+#gateBtn[disabled]{opacity:.55;cursor:default}
+#bar{width:min(240px,70vw);height:3px;border-radius:3px;background:rgba(255,170,190,.18);overflow:hidden}
+#bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#ff4d6d,#ffc2d1);transition:width .25s}
+#status{font-size:12.5px;color:var(--soft);opacity:.85;min-height:1em}
+
+/* ---------- Кнопка музыки ---------- */
+#musicBtn{position:fixed;right:16px;bottom:max(96px,env(safe-area-inset-bottom));z-index:9;width:50px;height:50px;border-radius:50%;border:1px solid rgba(255,170,190,.35);background:rgba(30,2,12,.5);color:#fff;font-size:19px;display:grid;place-items:center;cursor:pointer;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);opacity:0;pointer-events:none;transition:opacity .6s}
+#musicBtn.show{opacity:1;pointer-events:auto}
+#musicBtn.on{animation:pulse 1.5s ease-in-out infinite}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(255,90,130,.5)}50%{box-shadow:0 0 0 14px rgba(255,90,130,0)}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 <script type="importmap">
@@ -29,6 +51,17 @@ canvas:active{cursor:grabbing}
 </script>
 </head>
 <body>
+
+<!-- ГЕЙТ: держим пользователя здесь, пока трек не загрузится -->
+<div id="gate">
+  <h1>Я тебя люблю</h1>
+  <button id="gateHeart" aria-label="сердце"><span>💗</span></button>
+  <p>Здесь 40 языков и одна песня. Надень наушники 🎧</p>
+  <button id="gateBtn" disabled>Загрузка…</button>
+  <div id="bar"><i></i></div>
+  <div id="status">Готовлю мелодию…</div>
+</div>
+
 <div id="intro">Собираю признания…</div>
 <aside id="stats" aria-live="off">
   <div><b id="nW">0</b><span>words</span></div>
@@ -36,9 +69,16 @@ canvas:active{cursor:grabbing}
   <div><b id="nG">0</b><span>languages</span></div>
 </aside>
 <div id="cap"><b id="capP" dir="auto"></b><span id="capL"></span></div>
+<button id="musicBtn" aria-label="Музыка">🎵</button>
+<audio id="bgm" loop preload="none" playsinline></audio>
 
 <script type="module">
 import * as THREE from 'three';
+
+/* ================= ЗУМ — ГРАНИЦЫ ================= */
+const MIN_DIST = 3.0;   // ближе не подпускает
+const MAX_DIST = 12;    // дальше общего плана не отдаляет
+const TOUR_DIST = [3.15, 3.75]; // дистанция автоматического облёта
 
 /* ---------- Признания ---------- */
 const LANGS = [
@@ -64,8 +104,8 @@ function fit(){
   const W = innerWidth, H = innerHeight;
   renderer.setSize(W, H); camera.aspect = W / H;
   const t = Math.tan(THREE.MathUtils.degToRad(camera.fov / 2));
-  wideDist = Math.max(6 / (2 * t), 5.2 / (2 * t * camera.aspect));
-  if (cam && cam.wide){ cam.toP.set(0, 0, wideDist); }
+  wideDist = Math.min(MAX_DIST, Math.max(MIN_DIST + 2, Math.max(6 / (2 * t), 5.2 / (2 * t * camera.aspect))));
+  if (cam && cam.wide) cam.toP.set(0, 0, wideDist);
   camera.updateProjectionMatrix();
 }
 let wideDist = 9, cam = null;
@@ -126,7 +166,6 @@ function heartPoints(nSurf, nIn){
     const i = tris[lo]; let a = Math.random(), b = Math.random(); if (a + b > 1){ a = 1 - a; b = 1 - b; }
     return V[i].clone().multiplyScalar(1 - a - b).addScaledVector(V[i+1], a).addScaledVector(V[i+2], b);
   };
-  /* поверхность: равномерно, через сетку (blue noise) */
   const minD = Math.sqrt(tot / nSurf) * 0.62, d2 = minD * minD, grid = new Map(), cell = p => [Math.floor(p.x/minD), Math.floor(p.y/minD), Math.floor(p.z/minD)];
   const surf = [];
   for (let t = 0; t < nSurf * 40 && surf.length < nSurf; t++){
@@ -137,15 +176,13 @@ function heartPoints(nSurf, nIn){
     if (!ok) continue;
     surf.push(p); const k = `${cx},${cy},${cz}`; (grid.get(k) || grid.set(k, []).get(k)).push(p);
   }
-  /* объём: слои внутри сердца */
   const inner = [];
   for (let i = 0; i < nIn; i++) inner.push(sample().multiplyScalar(0.18 + 0.74 * Math.cbrt(Math.random())));
   return {surf, inner, R: box.getSize(new THREE.Vector3()).length() / 2};
 }
 
-/* ---------- Атлас со всеми фразами ---------- */
+/* ---------- Атлас фраз ---------- */
 function buildAtlas(){
-  /* высокое разрешение: слова остаются чёткими даже вблизи */
   const maxT = renderer.capabilities.maxTextureSize, W = Math.min(maxT, 4096);
   const c = document.createElement('canvas'), g = c.getContext('2d');
   let fs = 144, font, rowH, items, y;
@@ -176,7 +213,7 @@ function buildAtlas(){
   return {tex, items};
 }
 
-/* ---------- Слова (один инстанс-меш) ---------- */
+/* ---------- Слова ---------- */
 const heart = new THREE.Group(); scene.add(heart);
 const palette = [0xff4d6d, 0xff8fab, 0xffc2d1, 0xffffff, 0xff2e63, 0xffb3c1].map(c => new THREE.Color(c));
 const inOut = k => k < 0.5 ? 4*k*k*k : 1 - (-2*k + 2) ** 3 / 2;
@@ -260,7 +297,7 @@ function burst(){
   setTimeout(() => assemble(0), 1500);
 }
 
-/* ---------- Камера и облёт ---------- */
+/* ---------- Камера ---------- */
 const inOutS = k => k * k * (3 - 2 * k);
 let mode = 'spin', settle = null, focus = null, nextShot = 0, shotN = 0, lastLangs = [], lastTouch = 0;
 cam = {fromP:new THREE.Vector3(0,0,wideDist), toP:new THREE.Vector3(0,0,wideDist), fromL:new THREE.Vector3(), toL:new THREE.Vector3(), arc:new THREE.Vector3(), drift:new THREE.Vector3(), t0:0, dur:0.001, wide:true};
@@ -269,11 +306,10 @@ function camTo(p, l, dur, arcAmt, wide){
   cam.fromP.copy(tgtP.lengthSq() ? tgtP : camera.position); cam.fromL.copy(tgtL);
   cam.toP.copy(p); cam.toL.copy(l); cam.t0 = clock.getElapsedTime(); cam.dur = dur; cam.wide = wide;
   cam.arc.set(Math.random() - 0.5, Math.random() * 0.6 - 0.2, 0.6).normalize().multiplyScalar(arcAmt);
-  cam.drift.set((Math.random() - 0.5) * 0.06, (Math.random() - 0.5) * 0.04, -0.035);
-  if (wide) cam.drift.set(0, 0, -0.08);
+  cam.drift.set((Math.random() - 0.5) * 0.04, (Math.random() - 0.5) * 0.03, -0.02);
+  if (wide) cam.drift.set(0, 0, -0.06);
 }
 function goWide(dur){ camTo(new THREE.Vector3(0, 0, wideDist), new THREE.Vector3(), dur, 0.5, true); }
-/* плавное сглаживание (critically damped spring) */
 function damp(cur, target, vel, T, dt){
   const o = 2 / T, x = o * dt, ex = 1 / (1 + x + 0.48 * x * x + 0.235 * x * x * x);
   for (const c of ['x','y','z']){
@@ -287,10 +323,13 @@ function updateCamera(now, dt){
   const k = THREE.MathUtils.clamp((now - cam.t0) / cam.dur, 0, 1), e = inOut(k);
   tgtP.lerpVectors(cam.fromP, cam.toP, e).addScaledVector(cam.arc, Math.sin(Math.PI * k));
   tgtL.lerpVectors(cam.fromL, cam.toL, e);
-  if (mode === 'tour'){                             // медленный «проезд», без рывка на старте
+  if (mode === 'tour'){
     const t = Math.max(0, now - cam.t0 - cam.dur * 0.6);
     tgtP.addScaledVector(cam.drift, t * t / (t + 1.5));
   }
+  /* ЖЁСТКИЙ ЛИМИТ ЗУМА — ближе MIN_DIST и дальше MAX_DIST камера не уйдёт */
+  const len = tgtP.length();
+  if (len > 0) tgtP.multiplyScalar(THREE.MathUtils.clamp(len, MIN_DIST, MAX_DIST) / len);
   if (!camInit){ camera.position.copy(tgtP); camLook.copy(tgtL); camInit = true; }
   damp(camera.position, tgtP, velP, 0.85, dt);
   damp(camLook, tgtL, velL, 0.7, dt);
@@ -304,14 +343,14 @@ function pickWord(){
 }
 function tourStep(now){
   shotN++;
-  if (shotN % 5 === 0){                       // общий план
+  if (shotN % 3 === 0){                       // чаще показываем сердце целиком
     focus = null; goWide(3.2); nextShot = now + 3.2 + 3.5; cap.classList.remove('close'); capAuto = true; nextCap();
     return;
   }
   const w = pickWord(); focus = w;
   const P = w.home.clone().applyMatrix4(heart.matrixWorld);
   const dir = P.clone().normalize().multiplyScalar(0.45).add(new THREE.Vector3(0, 0, 1)).normalize();
-  const dist = 1.55 + Math.random() * 0.35;
+  const dist = TOUR_DIST[0] + Math.random() * (TOUR_DIST[1] - TOUR_DIST[0]);
   const pos = P.clone().addScaledVector(dir, dist);
   pos.x += (Math.random() - 0.5) * 0.25; pos.y += (Math.random() - 0.5) * 0.15;
   const fromWide = cam.wide, dur = fromWide ? 3.4 : 2.6;
@@ -343,10 +382,11 @@ function updateParticles(dt){
     for (let k = 0; k < 3; k++){ pVel[i*3+k] *= 0.96; pPos[i*3+k] += pVel[i*3+k] * dt; pCol[i*3+k] = pBase[i*3+k] * f; }
     pVel[i*3+1] += 0.3 * dt;
   }
-  pGeo.attributes.position.needsUpdate = true; pGeo.attributes.color.needsUpdate = true;
+  pGeo.attributes.position.needsUpdate = true;
+  pGeo.attributes.color.needsUpdate = true;
 }
 
-/* ---------- Подпись с переводами ---------- */
+/* ---------- Подпись ---------- */
 const cap = document.getElementById('cap'), capP = document.getElementById('capP'), capL = document.getElementById('capL');
 let ci = 0, capAuto = true;
 function showCap([l, t]){
@@ -355,8 +395,8 @@ function showCap([l, t]){
 }
 function nextCap(){ showCap(LANGS[ci++ % LANGS.length]); }
 
-/* ---------- Вращение и нажатие ---------- */
-let rotY = 0, vel = 0.25, down = null, tilt = 0, tiltT = 0;
+/* ---------- Вращение и тап ---------- */
+let rotY = 0, vel = 0.25, down = null, tilt = 0, tiltT = 0, started = false;
 const cv = renderer.domElement;
 cv.addEventListener('pointerdown', e => { down = {x:e.clientX, y:e.clientY, lx:e.clientX, moved:false}; cv.setPointerCapture(e.pointerId); });
 cv.addEventListener('pointermove', e => {
@@ -365,13 +405,13 @@ cv.addEventListener('pointermove', e => {
   const dx = e.clientX - down.lx; down.lx = e.clientX;
   if (!down.moved && Math.hypot(e.clientX - down.x, e.clientY - down.y) > 6){
     down.moved = true;
-    if (mode === 'tour' || mode === 'settle'){        // пользователь взял управление
+    if (mode === 'tour' || mode === 'settle'){
       mode = 'free'; settle = null; focus = null; goWide(1.2); cap.classList.remove('close'); capAuto = true;
     }
   }
   if (down.moved){ rotY += dx * 0.008; vel = dx * 0.5; lastTouch = clock.getElapsedTime(); }
 });
-cv.addEventListener('pointerup', () => { if (down && !down.moved) burst(); down = null; });
+cv.addEventListener('pointerup', () => { if (down && !down.moved && started) burst(); down = null; });
 
 /* ---------- Цикл ---------- */
 const beat = t => { const p = t % 1.15; return Math.exp(-(((p - 0.08) / 0.07) ** 2)) + 0.6 * Math.exp(-(((p - 0.33) / 0.08) ** 2)); };
@@ -387,7 +427,7 @@ function loop(){
   const whole = assembledAt > 0 && now > assembledAt;
   if (mode === 'spin' || mode === 'free'){
     if (!down){ vel += (0.25 - vel) * 0.02; rotY += vel * dt; }
-    if (whole && !down && (mode === 'spin' || now - lastTouch > 5)){   // разворот к зрителю
+    if (whole && !down && (mode === 'spin' || now - lastTouch > 5)){
       const TAU = Math.PI * 2, a = rotY, b2 = Math.ceil((rotY + 0.5) / TAU) * TAU;
       const dur = THREE.MathUtils.clamp((b2 - a) * 1.1, 2, 4);
       settle = {a, b:b2, t0:now, dur, m0:THREE.MathUtils.clamp(vel * dur / (b2 - a), 0, 3)};
@@ -420,7 +460,7 @@ function loop(){
     w.cur.y += Math.cos(now * w.fr * 0.8 + w.ph) * 0.25 * f;
     _w.copy(w.cur).applyMatrix4(heart.matrixWorld);
     w.z = _w.z; w.d = _w.distanceTo(camera.position);
-    const depth = THREE.MathUtils.smoothstep(w.z, -R * 0.75, R * 0.75);   // задние слова тусклее
+    const depth = THREE.MathUtils.smoothstep(w.z, -R * 0.75, R * 0.75);
     const solid = w.layer ? 0.08 + 0.55 * depth : 0.12 + 0.88 * depth;
     w.hl += ((w === focus ? 1 : 0) - w.hl) * 0.05;
     if (w.hl > 0.001){ _t.subVectors(camera.position, _w).normalize(); w.cur.addScaledVector(_t, 0.14 * w.hl); w.d -= 0.14 * w.hl; }
@@ -430,7 +470,6 @@ function loop(){
     sum += w.e;
     if (w.e > 0.97){ cW++; cL += w.letters; langSet.add(w.li); }
   }
-  /* сортировка от дальних к ближним — правильная прозрачность */
   if (order.length !== words.length) order = words.map((_, i) => i);
   order.sort((i, j) => words[j].d - words[i].d);
   const off = A.off.array, rect = A.rect.array, size = A.size.array, col = A.col.array, al = A.alpha.array;
@@ -454,70 +493,103 @@ function loop(){
   renderer.render(scene, camera);
 }
 
+/* ================= МУЗЫКА + ЗАГРУЗКА ================= */
+const gate = document.getElementById('gate');
+const gateBtn = document.getElementById('gateBtn');
+const statusEl = document.getElementById('status');
+const barFill = document.querySelector('#bar i');
+const audio = document.getElementById('bgm');
+const musicBtn = document.getElementById('musicBtn');
+audio.volume = 0.6;
+
+let audioReady = false, readyResolve;
+const ready = new Promise(r => readyResolve = r);
+
+function markReady(ok){
+  if (audioReady) return;
+  audioReady = ok;
+  gateBtn.disabled = false;
+  gateBtn.textContent = ok ? 'Открыть 💗' : 'Открыть';
+  statusEl.textContent = ok ? 'Всё готово — нажми кнопку' : 'Мелодия не загрузилась, но сердце работает';
+  readyResolve();
+}
+
+(async function loadTrack(){
+  try {
+    statusEl.textContent = 'Готовлю мелодию…';
+    const res = await fetch('./song.mp3', {cache:'force-cache'});
+    if (!res.ok) throw new Error('HTTP ' + res.status);
+    const total = +res.headers.get('content-length') || 0;
+    let buf;
+    if (res.body && total) {
+      const reader = res.body.getReader();
+      const chunks = []; let got = 0;
+      for (;;) {
+        const {done, value} = await reader.read();
+        if (done) break;
+        chunks.push(value); got += value.length;
+        barFill.style.width = Math.min(100, got / total * 100) + '%';
+        statusEl.textContent = 'Готовлю мелодию… ' + Math.round(got / total * 100) + '%';
+      }
+      const merged = new Uint8Array(got);
+      let o = 0; for (const c of chunks) { merged.set(c, o); o += c.length; }
+      buf = merged.buffer;
+    } else {
+      buf = await res.arrayBuffer();
+      barFill.style.width = '100%';
+    }
+    audio.src = URL.createObjectURL(new Blob([buf], {type:'audio/mpeg'}));
+    await new Promise(r => {
+      const to = setTimeout(r, 4000);
+      audio.addEventListener('canplaythrough', () => { clearTimeout(to); r(); }, {once:true});
+      audio.addEventListener('error', () => { clearTimeout(to); r(); }, {once:true});
+      audio.load();
+    });
+    barFill.style.width = '100%';
+    markReady(audio.duration > 0 && !Number.isNaN(audio.duration));
+  } catch (e) {
+    console.warn('[music]', e);
+    markReady(false);
+  }
+})();
+setTimeout(() => markReady(audioReady), 6000); // страховка от вечной загрузки
+
+/* ---------- ПУСК: музыка + анимация одновременно ---------- */
+let fontsDone = false;
 Promise.race([
   Promise.all([document.fonts.load("italic 600 56px 'Cormorant Garamond'", 'Я тебя люблю'), document.fonts.ready]),
   new Promise(r => setTimeout(r, 2500))
-]).catch(() => {}).then(() => {
+]).catch(() => {}).then(() => { fontsDone = true; });
+
+gateBtn.addEventListener('click', async () => {
+  gateBtn.disabled = true; gateBtn.textContent = '…';
+  await ready;
+  if (!fontsDone) await new Promise(r => setTimeout(r, 300));
+
+  // запуск звука — прямо внутри жеста, телефон обязан пропустить
+  try { audio.currentTime = 0; await audio.play(); } catch (e) { console.warn('[music] play:', e); }
+
+  musicBtn.classList.add('on'); musicBtn.textContent = '🎶';
+  gate.classList.add('hide');
+  setTimeout(() => gate.remove(), 1000);
+  document.getElementById('stats').style.opacity = 1;
+  document.getElementById('intro').style.opacity = 1;
+  musicBtn.classList.add('show');
+
   build();
   document.getElementById('intro').style.opacity = 0;
+  started = true;
+  clock.start();
   renderer.setAnimationLoop(loop);
   assemble(1.2);
   nextCap(); setInterval(() => { if (capAuto) nextCap(); }, 2600);
 });
+
+musicBtn.addEventListener('click', e => {
+  e.stopPropagation();
+  if (audio.paused) { audio.play().then(() => { musicBtn.classList.add('on'); musicBtn.textContent = '🎶'; }).catch(() => {}); }
+  else { audio.pause(); musicBtn.classList.remove('on'); musicBtn.textContent = '🎵'; }
+});
 </script>
-  <!-- ===== МУЗЫКА: вставить перед </body> ===== -->
-<style>
-  #musicBtn{
-    position:fixed; right:16px; bottom:90px; z-index:99;
-    width:52px; height:52px; border-radius:50%;
-    border:1px solid rgba(255,255,255,.35);
-    background:rgba(30,2,12,.55); color:#fff; font-size:20px;
-    display:flex; align-items:center; justify-content:center;
-    backdrop-filter:blur(8px); -webkit-backdrop-filter:blur(8px);
-    cursor:pointer; box-shadow:0 4px 18px rgba(0,0,0,.45);
-    transition:transform .15s;
-  }
-  #musicBtn:active{ transform:scale(.88); }
-  #musicBtn.on{ animation:pulse 1.4s ease-in-out infinite; }
-  @keyframes pulse{
-    0%,100%{ box-shadow:0 0 0 0 rgba(255,90,130,.55); }
-    50%{ box-shadow:0 0 0 14px rgba(255,90,130,0); }
-  }
-</style>
-
-<button id="musicBtn" aria-label="Музыка">🎵</button>
-<audio id="bgm" loop preload="auto">
-  <source src="song.mp3" type="audio/mpeg">
-</audio>
-
-<script>
-(function(){
-  const btn = document.getElementById('musicBtn');
-  const audio = document.getElementById('bgm');
-  audio.volume = 0.6;
-
-  function play(){
-    audio.play()
-      .then(()=>{ btn.classList.add('on'); btn.textContent = '🎶'; })
-      .catch(()=>{});
-  }
-  function toggle(){
-    if (audio.paused) play();
-    else { audio.pause(); btn.classList.remove('on'); btn.textContent = '🎵'; }
-  }
-
-  btn.addEventListener('click', e => { e.stopPropagation(); toggle(); });
-
-  // Телефон не даст включить звук без касания — старт с первого тапа по экрану
-  const first = () => {
-    play();
-    window.removeEventListener('touchstart', first);
-    window.removeEventListener('click', first);
-  };
-  window.addEventListener('touchstart', first, { passive:true });
-  window.addEventListener('click', first);
-})();
-</script>
-<!-- ============================================ -->
 </body>
 </html>
